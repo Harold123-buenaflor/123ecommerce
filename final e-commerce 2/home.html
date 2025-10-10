@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Website</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: lightcyan;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    nav .logo img {
+      width: 90px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fac031;
+    }
+
+    nav .icon {
+      position: relative;
+    }
+
+    nav .icon i {
+      font-size: 18px;
+      margin: 0 8px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav .icon i:hover {
+      color: #fac031;
+    }
+
+    /* Search Box */
+    #searchBox {
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #searchBox input {
+      width: 200px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    #searchBox i {
+      font-size: 18px;
+      color: #000;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    #searchBox i:hover {
+      color: #fac031;
+    }
+
+    /* Main Section */
+    .main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 50px 200px;
+    }
+
+    .text-content {
+      max-width: 40%;
+    }
+
+    .text-content h1 {
+      font-size: 60px;
+      line-height: 1.2;
+    }
+
+    .text-content h1 span {
+      color: #fac031;
+      font-family: "mv boli";
+      font-size: 75px;
+    }
+
+    .text-content p {
+      margin-top: 20px;
+      line-height: 1.6;
+      font-size: 16px;
+      color: #333;
+      text-align: justify;
+    }
+
+    .main_btn {
+      display: inline-flex;
+      align-items: center;
+      background: #fac031;
+      color: #fff;
+      padding: 12px 20px;
+      margin-top: 30px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .main_btn a {
+      color: #fff;
+      text-decoration: none;
+      margin-right: 8px;
+    }
+
+    .main_btn i {
+      transition: transform 0.3s;
+    }
+
+    .main_btn:hover i {
+      transform: translateX(5px);
+    }
+
+    .main_img img {
+      width: 600px;
+      max-width: 100%;
+    }
+
+    footer {
+      width: 100%;
+      background: #eeeeee;
+      padding: 50px 0;
+    }
+
+    .footer_main {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      text-align: center;
+      padding: 0 40px;
+    }
+
+    .footer_tag h2 {
+      font-size: 22px;
+      margin-bottom: 15px;
+      color: #000;
+    }
+
+    .footer_tag p {
+      margin: 8px 0;
+      color: #333;
+    }
+
+    .footer_tag i {
+      margin: 0 5px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .footer_tag i:hover {
+      color: #fac031;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 15px;
+        position: static;
+        box-shadow: none;
+        background: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .text-content {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr;
+      }
+
+      .main_img img {
+        width: 80%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <section>
+    <nav>
+      <div class="logo" id="Home">
+        <img src="loggo1 (3).png" alt="Logo">
+      </div>
+
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+
+      <div class="icon">
+        <i id="searchIcon" class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <div id="searchBox">
+          <input type="text" id="searchInput" placeholder="Search...">
+          <i id="closeSearch" class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+    </nav>
+
+    <div class="main">
+      <div class="text-content">
+        <h1>Get Fresh <span>Food</span><br>in an Easy Way</h1>
+        <p>
+          Enjoy delicious meals made from the freshest ingredients, prepared just for you. With just a few clicks, you can order your favorite dishes and have them delivered straight to your door — fresh, fast, and full of flavor. Eating well has never been this easy!
+        </p>
+
+        <div class="main_btn">
+          <a href="order.html" class="about_btn">Order Now</a>
+          <i class="fa-solid fa-angle-right"></i>
+        </div>
+      </div>
+
+      <div class="main_img">
+        <img src="burger1 (1).png" alt="Burger">
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer_main">
+      <div class="footer_tag">
+        <h2>Location</h2>
+        <p>Philippines</p>
+        <p>USA</p>
+        <p>Japan</p>
+        <p>Italy</p>
+        <p>UK</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Quick Links</h2>
+        <p>Home</p>
+        <p>About</p>
+        <p>Menu</p>
+        <p>Gallery</p>
+        <p>Order</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Contact</h2>
+        <p>+94 12 3456 789</p>
+        <p>+94 23 768464</p>
+        <p>Harold@gmail.com</p>
+        <p>Foodshop@gmail.com</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Our Service</h2>
+        <p>Fast Delivery</p>
+        <p>Easy Payment</p>
+        <p>24 x 7 Service</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Followers</h2>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+     const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const searchInput = document.getElementById('searchInput');
+    const closeSearch = document.getElementById('closeSearch');
+
+    // Toggle search box
+    searchIcon.addEventListener('click', () => {
+      searchBox.style.display = searchBox.style.display === 'flex' ? 'none' : 'flex';
+      if (searchBox.style.display === 'flex') searchInput.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+      searchBox.style.display = 'none';
+      searchInput.value = '';
+    });
+
+    // Redirect to menu.html with search term
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query !== '') {
+          window.location.href = `menu.html?search=${encodeURIComponent(query)}`;
+        } else {
+          window.location.href = 'menu.html';
+        }
+        searchBox.style.display = 'none';
+        searchInput.value = '';
+      }
+    });
+  
+  </script>
+</body>
+
+</html>

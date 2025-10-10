@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: lightcyan;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            padding: 10px 0;
+        }
+
+        nav .logo img {
+            width: 90px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            font-size: 17px;
+            transition: 0.2s;
+        }
+
+        nav ul li a:hover {
+            color: #fac031;
+        }
+
+        nav .icon {
+            position: relative;
+        }
+
+        nav .icon i {
+            font-size: 18px;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav .icon i:hover {
+            color: #fac031;
+        }
+
+        #cartCount {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: red;
+            color: #fff;
+            font-size: 12px;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* Search Box */
+        #searchBox {
+            position: absolute;
+            top: 40px;
+            right: 0;
+            background: #fff;
+            padding: 8px;
+            border-radius: 5px;
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+            display: none;
+            align-items: center;
+            gap: 8px;
+        }
+
+        #searchBox input {
+            width: 200px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        #searchBox i {
+            font-size: 18px;
+            color: #000;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        #searchBox i:hover {
+            color: #fac031;
+        }
+
+        /* MENU SECTION */
+        .menu {
+            width: 100%;
+            padding: 120px 0 60px;
+            text-align: center;
+        }
+
+        .menu h1 {
+            font-size: 55px;
+            margin-bottom: 40px;
+        }
+
+        .menu h1 span {
+            color: #fac031;
+            font-family: mv boli;
+            margin-right: 10px;
+            position: relative;
+        }
+
+        .menu h1 span::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #fac031;
+        }
+
+        .menu_box {
+            width: 90%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            justify-items: center;
+        }
+
+        .menu_card {
+            width: 100%;
+            max-width: 320px;
+            background: #fff;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            position: relative;
+        }
+
+        .menu_card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu_image {
+            width: 100%;
+            height: 220px;
+            overflow: hidden;
+        }
+
+        .menu_image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.3s;
+        }
+
+        .menu_card:hover .menu_image img {
+            transform: scale(1.1);
+        }
+
+        .menu_info h2 {
+            color: #fac031;
+            margin: 15px 0 5px;
+            font-size: 25px;
+        }
+
+        .menu_info p {
+            flex-grow: 1;
+            padding: 0 15px;
+            font-size: 15px;
+            color: #333;
+            line-height: 22px;
+        }
+
+        .menu_card h3 {
+            margin-top: 10px;
+            color: #000;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .menu_icon {
+            color: #fac031;
+            text-align: center;
+        }
+
+        .menu_btn {
+            display: inline-block;
+            background: #000;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .menu_btn:hover {
+            background: #fac031;
+            color: #000;
+        }
+
+        #notFound {
+            display: none;
+            font-size: 22px;
+            color: red;
+            margin-top: 30px;
+        }
+
+        /* CART PANEL */
+        #cartPanel {
+            position: fixed;
+            top: 70px;
+            right: 20px;
+            width: 350px;
+            max-height: 450px;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            padding: 15px;
+            z-index: 2000;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        #cartHeader {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #fac031;
+            padding-bottom: 8px;
+            margin-bottom: 10px;
+        }
+
+        #cartHeader h2 {
+            color: #333;
+        }
+
+        #closeCart {
+            font-size: 22px;
+            color: #000;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        #closeCart:hover {
+            color: #fac031;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 8px;
+            box-shadow: 0 0 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-item img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            margin-right: 10px;
+        }
+
+        .cart-item-info {
+            flex-grow: 1;
+        }
+
+        .cart-item-info h4 {
+            margin-bottom: 3px;
+            color: #333;
+        }
+
+        .cart-item-info p {
+            font-size: 14px;
+            color: #777;
+        }
+
+        .cart-item-actions button {
+            background: #fac031;
+            color: #000;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 7px;
+            margin: 2px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .cart-item-actions button:hover {
+            background: #000;
+            color: #fff;
+        }
+
+        #cartTotal {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 10px;
+            text-align: center;
+            color: #333;
+        }
+
+        #emptyCart {
+            text-align: center;
+            color: gray;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .menu h1 {
+                font-size: 40px;
+            }
+
+            .menu_card {
+                max-width: 90%;
+            }
+
+            #cartPanel {
+                width: 90%;
+                right: 5%;
+            }
+        }
+
+
+
+
+
+
+        /* Footer */
+        footer {
+            width: 100%;
+            padding: 40px 20px;
+            background: #eeeeee;
+            margin-top: 90px;
+        }
+
+        footer .footer_main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        footer .footer_tag h2 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        footer .footer_tag p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        footer .footer_tag i {
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        footer .footer_tag i:hover {
+            color: #fac031;
+        }
+
+         @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 15px;
+        position: static;
+        box-shadow: none;
+        background: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .text-content {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr;
+      }
+
+      .main_img img {
+        width: 80%;
+      }
+    }
+    </style>
+</head>
+
+<body>
+     <nav>
+        <div class="logo"><img src="loggo1 (3).png" alt="Logo" /></div>
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="gallery.html">Gallery</a></li>
+            <li><a href="review.html">Review</a></li>
+            <li><a href="order.html">Order</a></li>
+        </ul>
+        <div class="icon">
+            <i id="searchIcon" class="fa-solid fa-magnifying-glass"></i>
+            <i class="fa-solid fa-heart"></i>
+            <i id="cartIcon" class="fa-solid fa-cart-shopping"></i>
+            <span id="cartCount">0</span>
+
+            <div id="searchBox">
+                <input type="text" id="searchInput" placeholder="Search menu item..." />
+                <i id="closeSearch" class="fa-solid fa-xmark"></i>
+            </div>
+        </div>
+    </nav>
+
+    <div class="menu" id="Menu">
+        <h1><span>Our</span>Menu</h1>
+        <div class="menu_box" id="menuBox">
+            <div class="menu_card">
+                <div class="menu_image"><img src="burger.jpg" alt="Burger"></div>
+                <div class="menu_info">
+                    <h2>Burger</h2>
+                    <p>Juicy and flavorful burger made with love and fresh ingredients.</p>
+                </div>
+                <h3>$20.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="burger.jpg">Add to Cart</a>
+            </div>
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="pasta.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Pasta</h2>
+                    <p> Creamy, cheesy pasta cooked to perfection with rich sauces and herbs for a comforting,
+                        mouthwatering meal.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="pasta.jpg">Add to Cart</a>
+            </div>
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="lasagna.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>lasagna</h2>
+                    <p>Layered with tender pasta, melted cheese, and hearty meat sauce — our lasagna is baked to golden
+                        perfection.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="lasagna.jpg">Add to Cart</a>
+            </div>
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="drink.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Drink</h2>
+                    <p>A refreshing beverage that perfectly complements your meal — cool, crisp, and satisfying.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="drink.jpg">Add to Cart</a>
+            </div>
+
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="pizza.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Pizza</h2>
+                    <p>Crispy crust, gooey cheese, and fresh toppings baked to perfection.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="pizza.jpg">Add to Cart</a>
+            </div>
+
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="hotdog.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Hotdog</h2>
+                    <p>A classic favorite made with premium sausage, soft bun, and your choice of toppings for a tasty
+                        snack anytime.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="hotdog.jpg">Add to Cart</a>
+            </div>
+
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="juice.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Juice</h2>
+                    <p>Freshly squeezed fruit juice bursting with vitamins and natural sweetness — a healthy and
+                        delicious choice.</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="juice.jpg">Add to Cart</a>
+            </div>
+
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="biryani.webp" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Biryani</h2>
+                    <p>A fragrant rice dish packed with spices, tender meat, and herbs — a true feast for the senses.
+                    </p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="biryani.webp">Add to Cart</a>
+            </div>
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="chocolate.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Chocolate</h2>
+                    <p>Rich, smooth, and decadent chocolate that melts in your mouth and satisfies every sweet craving.
+                    </p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="chocolate.jpg">Add to Cart</a>
+            </div>
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="ice cream.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Ice Cream</h2>
+                    <p>Cool, colorful, creamy, and full of flavor — our ice cream is the perfect treat to beat the heat.
+                    </p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="ice cream.jpg">Add to Cart</a>
+            </div>
+
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="sandwich.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Sandwich</h2>
+                    <p> A fresh, tasty sandwich made with crisp vegetables, tender meats, and sauces layered between
+                        soft bread</p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="sandwich.jpg">Add to Cart</a>
+            </div>
+
+            <div class="menu_card">
+                <div class="menu_image"><img src="spanchi.jpg" alt="Pizza"></div>
+                <div class="menu_info">
+                    <h2>Spanchi</h2>
+                    <p>Soft and fluffy sponge cake with a light sweetness, perfect for an afternoon treat or dessert.
+                    </p>
+                </div>
+                <h3>$25.00</h3>
+                <a class="menu_btn addToCartBtn" data-img="spanchi.jpg">Add to Cart</a>
+            </div>
+
+
+        </div>
+        <p id="notFound">Item not found.</p>
+    </div>
+
+    <!-- Cart Panel -->
+    <div id="cartPanel">
+        <div id="cartHeader">
+            <h2>Your Cart</h2>
+            <i id="closeCart" class="fa-solid fa-xmark"></i>
+        </div>
+        <div id="cartItems"></div>
+        <p id="cartTotal">Total: $0.00</p>
+        <p id="emptyCart">Cart is empty</p>
+    </div>
+
+
+
+
+     <!-- FOOTER -->
+  <footer>
+    <div class="footer_main">
+      <div class="footer_tag">
+        <h2>Location</h2>
+        <p>Philippines</p>
+        <p>USA</p>
+        <p>Japan</p>
+        <p>Italy</p>
+        <p>UK</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Quick Link</h2>
+        <p>Home</p>
+        <p>About</p>
+        <p>Menu</p>
+        <p>Gallery</p>
+        <p>Order</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Contact</h2>
+        <p>+94 12 3456 789</p>
+        <p>+94 23 768464</p>
+        <p>Harold@gmail.com</p>
+        <p>Foodshop@gmail.com</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Our Service</h2>
+        <p>Fast Delivery</p>
+        <p>Easy Payment</p>
+        <p>24 x 7 Service</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Followers</h2>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        const searchIcon = document.getElementById('searchIcon');
+        const searchBox = document.getElementById('searchBox');
+        const searchInput = document.getElementById('searchInput');
+        const closeSearch = document.getElementById('closeSearch');
+        const menuCards = document.querySelectorAll('.menu_card');
+        const notFound = document.getElementById('notFound');
+        const cartIcon = document.getElementById('cartIcon');
+        const cartCount = document.getElementById('cartCount');
+        const cartPanel = document.getElementById('cartPanel');
+        const cartItemsContainer = document.getElementById('cartItems');
+        const cartTotal = document.getElementById('cartTotal');
+        const emptyCart = document.getElementById('emptyCart');
+        const closeCart = document.getElementById('closeCart');
+
+        let cart = [];
+
+        // Search toggle (fixed behavior)
+        searchIcon.addEventListener('click', () => {
+            searchBox.style.display = 'flex';
+            searchInput.focus();
+        });
+
+        closeSearch.addEventListener('click', () => {
+            searchBox.style.display = 'none';
+            searchInput.value = '';
+            notFound.style.display = 'none';
+            menuCards.forEach(card => (card.style.display = 'block'));
+        });
+
+        searchInput.addEventListener('input', () => {
+            const searchValue = searchInput.value.toLowerCase();
+            let found = false;
+            menuCards.forEach(card => {
+                const name = card.querySelector('h2').textContent.toLowerCase();
+                card.style.display = name.includes(searchValue) ? 'block' : 'none';
+                if (name.includes(searchValue)) found = true;
+            });
+            notFound.style.display = found ? 'none' : 'block';
+        });
+
+        // Cart logic stays unchanged
+        document.querySelectorAll('.addToCartBtn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                const card = e.target.closest('.menu_card');
+                const name = card.querySelector('h2').textContent;
+                const price = parseFloat(card.querySelector('h3').textContent.replace('$', ''));
+                const img = e.target.getAttribute('data-img');
+                const existing = cart.find(item => item.name === name);
+                if (existing) existing.qty++;
+                else cart.push({ name, price, qty: 1, img });
+                updateCart();
+            });
+        });
+
+        cartIcon.addEventListener('click', () => {
+            cartPanel.style.display = 'block';
+        });
+        closeCart.addEventListener('click', () => {
+            cartPanel.style.display = 'none';
+        });
+
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            if (cart.length === 0) {
+                emptyCart.style.display = 'block';
+            } else {
+                emptyCart.style.display = 'none';
+                cart.forEach((item, i) => {
+                    total += item.price * item.qty;
+                    const div = document.createElement('div');
+                    div.classList.add('cart-item');
+                    div.innerHTML = `
+                        <img src="${item.img}" alt="${item.name}">
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <p>$${item.price.toFixed(2)} x ${item.qty}</p>
+                        </div>
+                        <div class="cart-item-actions">
+                            <button onclick="changeQty(${i}, 1)">+</button>
+                            <button onclick="changeQty(${i}, -1)">-</button>
+                            <button onclick="removeItem(${i})">remove</button>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(div);
+                });
+            }
+            cartTotal.textContent = `Total: $${total.toFixed(2)}`;
+            cartCount.textContent = cart.reduce((sum, item) => sum + item.qty, 0);
+        }
+
+        function changeQty(index, change) {
+            cart[index].qty += change;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCart();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+    </script>
+</body>
+</html>

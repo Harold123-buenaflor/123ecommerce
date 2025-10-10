@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <style>
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: lightcyan;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    nav .logo img {
+      width: 90px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fac031;
+    }
+
+    nav .icon {
+      position: relative;
+    }
+
+    nav .icon i {
+      font-size: 18px;
+      margin: 0 8px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav .icon i:hover {
+      color: #fac031;
+    }
+
+    /* Search Box */
+    #searchBox {
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #searchBox input {
+      width: 200px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    #searchBox i {
+      font-size: 18px;
+      color: #000;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    #searchBox i:hover {
+      color: #fac031;
+    }
+
+
+
+    /* ORDER SECTION */
+    .order {
+      width: 100%;
+      padding: 120px 10%;
+      text-align: center;
+    }
+
+    .order h1 {
+      margin-bottom: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-size: 55px;
+    }
+
+    .order h1 span {
+      color: #fac031;
+      margin-right: 15px;
+      font-family: mv boli;
+    }
+
+    .order h1 span::after {
+      content: '';
+      width: 100%;
+      height: 2px;
+      background: #fac031;
+      display: block;
+      position: relative;
+      bottom: 15px;
+    }
+
+    .order_main {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 50px;
+    }
+
+    .order_image img {
+      width: 400px;
+    }
+
+    .order form {
+      display: flex;
+      flex-direction: column;
+      width: 350px;
+    }
+
+    .order .input {
+      text-align: left;
+      margin-bottom: 15px;
+    }
+
+    .order .input p {
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    .order input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    .order_btn {
+      display: inline-block;
+      background: #fac031;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 5px;
+      text-decoration: none;
+      transition: 0.3s;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .order_btn:hover {
+      background: #e1a700;
+    }
+
+    /* TEAM SECTION */
+    /* team */
+    .team {
+      width: 100%;
+      height: 90vh;
+    }
+
+    .team h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 55px;
+      margin-bottom: 30px;
+    }
+
+    .team h1 span {
+      color: #fac031;
+      margin-left: 15px;
+      font-family: mv boli;
+    }
+
+    .team h1 span::after {
+      content: '';
+      width: 100%;
+      height: 2px;
+      background: #fac031;
+      display: block;
+      position: relative;
+      bottom: 15px;
+    }
+
+    .team .team_box {
+
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      top: 13%;
+    }
+
+    .team .team_box .profile {
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      margin: 0 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+      transition: 0.4s;
+    }
+
+    .team .team_box .profile:hover {
+      border-radius: 20px;
+      height: 320px;
+    }
+
+    .team .team_box .profile img {
+      width: 250px;
+      height: 250px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 50%;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+      z-index: 2;
+      transition: 0.4s;
+    }
+
+    .team .team_box .profile:hover img {
+      border-radius: 20px;
+      margin-top: -230px;
+    }
+
+    .team .team_box .profile .info {
+      position: absolute;
+      text-align: center;
+      top: 25%;
+      transition: 0.4s;
+    }
+
+    .team .team_box .profile:hover .info {
+      top: 60%;
+    }
+
+    .team .team_box .profile .info .name {
+      color: #fac031;
+      margin-bottom: 15px;
+    }
+
+    .team .team_box .profile .info .bio {
+      width: 70%;
+      text-align: center;
+      margin: 0 auto 10px auto;
+    }
+
+    .team .team_box .profile .info .team_icon i {
+      margin: 10px 5px 5px 0;
+      cursor: pointer;
+      transition: 0.3s;
+
+    }
+
+    .team .team_box .profile .info .team_icon i:hover {
+      color: #fac031;
+    }
+
+
+
+
+
+
+
+
+
+
+    /* FOOTER */
+    footer {
+      width: 100%;
+      padding: 40px 20px;
+      background: #eeeeee;
+      margin-top: 50px;
+    }
+
+    footer .footer_main {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    footer .footer_tag h2 {
+      color: #000;
+      margin-bottom: 20px;
+      font-size: 22px;
+    }
+
+    footer .footer_tag p {
+      margin: 8px 0;
+      color: #333;
+    }
+
+    footer .footer_tag i {
+      margin: 0 5px;
+      cursor: pointer;
+    }
+
+    footer .footer_tag i:hover {
+      color: #fac031;
+    }
+
+ @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 15px;
+        position: static;
+        box-shadow: none;
+        background: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .team_box {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .profile {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .profile {
+        grid-template-columns: 2fr 1fr;
+      }
+    }
+    
+
+    
+  </style>
+</head>
+
+<body>
+
+  <section>
+    <nav>
+      <div class="logo" id="Home">
+        <img src="loggo1 (3).png">
+      </div>
+
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+
+       <div class="icon">
+        <i id="searchIcon" class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <div id="searchBox">
+          <input type="text" id="searchInput" placeholder="Search...">
+          <i id="closeSearch" class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <!-- ORDER SECTION -->
+  <div class="order" id="Order">
+    <h1><span>Order</span> Now</h1>
+
+    <div class="order_main">
+      <div class="order_image">
+        <img src="last.png" alt="Order Image">
+      </div>
+
+      <form action="#">
+        <div class="input">
+          <p>Name</p><input type="text" placeholder="your name">
+        </div>
+        <div class="input">
+          <p>Email</p><input type="email" placeholder="your email">
+        </div>
+        <div class="input">
+          <p>Number</p><input type="text" placeholder="your number">
+        </div>
+        <div class="input">
+          <p>How Much</p><input type="number" placeholder="how many order">
+        </div>
+        <div class="input">
+          <p>Your Order</p><input type="text" placeholder="food name">
+        </div>
+        <div class="input">
+          <p>Address</p><input type="text" placeholder="your address">
+        </div>
+
+        <a href="home.html" class="order_btn">Order Now</a>
+      </form>
+    </div>
+  </div>
+
+  <!-- TEAM SECTION -->
+  <div class="team">
+    <h1>Our <span>Team</span></h1>
+
+    <div class="team_box">
+      <div class="profile">
+        <img src="Har8.jpg" alt="Chef">
+        <div class="info">
+          <h2 class="name">Chef</h2>
+          <p class="bio">"My sweet creations always leave a lasting impression."</p>
+          <div class="team_icon">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="Har8.jpg" alt="Chef">
+        <div class="info">
+          <h2 class="name">Chef</h2>
+          <p class="bio">"I'll make every bite feels like home."</p>
+          <div class="team_icon">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="Har8.jpg" alt="Chef">
+        <div class="info">
+          <h2 class="name">Chef</h2>
+          <p class="bio">"I turns simple meals into culinary masterpieces."</p>
+          <div class="team_icon">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+
+      <div class="profile">
+        <img src="Har8.jpg" alt="Chef">
+        <div class="info">
+          <h2 class="name">Chef</h2>
+          <p class="bio">"A chef who brings creativity and heart to every dish."</p>
+          <div class="team_icon">
+            <i class="fa-brands fa-facebook"></i>
+            <i class="fa-brands fa-instagram"></i>
+            <i class="fa-brands fa-twitter"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer_main">
+      <div class="footer_tag">
+        <h2>Location</h2>
+        <p>Philippines</p>
+        <p>USA</p>
+        <p>Japan</p>
+        <p>Italy</p>
+        <p>UK</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Quick Link</h2>
+        <p>Home</p>
+        <p>About</p>
+        <p>Menu</p>
+        <p>Gallery</p>
+        <p>Order</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Contact</h2>
+        <p>+94 12 3456 789</p>
+        <p>+94 23 768464</p>
+        <p>Harold@gmail.com</p>
+        <p>Foodshop@gmail.com</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Our Service</h2>
+        <p>Fast Delivery</p>
+        <p>Easy Payment</p>
+        <p>24 x 7 Service</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Followers</h2>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </div>
+  </footer>
+
+
+  <script>
+     const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const searchInput = document.getElementById('searchInput');
+    const closeSearch = document.getElementById('closeSearch');
+
+    // Toggle search box
+    searchIcon.addEventListener('click', () => {
+      searchBox.style.display = searchBox.style.display === 'flex' ? 'none' : 'flex';
+      if (searchBox.style.display === 'flex') searchInput.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+      searchBox.style.display = 'none';
+      searchInput.value = '';
+    });
+
+    // Redirect to menu.html with search term
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query !== '') {
+          window.location.href = `menu.html?search=${encodeURIComponent(query)}`;
+        } else {
+          window.location.href = 'menu.html';
+        }
+        searchBox.style.display = 'none';
+        searchInput.value = '';
+      }
+    });
+  
+  </script>
+
+</body>
+
+</html>

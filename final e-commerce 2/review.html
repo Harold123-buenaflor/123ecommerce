@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Review</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+     * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: lightcyan;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    nav .logo img {
+      width: 90px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fac031;
+    }
+
+    nav .icon {
+      position: relative;
+    }
+
+    nav .icon i {
+      font-size: 18px;
+      margin: 0 8px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav .icon i:hover {
+      color: #fac031;
+    }
+
+    /* Search Box */
+    #searchBox {
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #searchBox input {
+      width: 200px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    #searchBox i {
+      font-size: 18px;
+      color: #000;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    #searchBox i:hover {
+      color: #fac031;
+    }
+
+
+
+
+
+
+
+
+.review{
+    
+    width: 100%;
+    height: 100vh;
+    padding: 100px 120px;
+}
+.review h1{
+    font-size: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.review h1 span{
+    margin-left: 15px;
+    color: #fac031;
+    font-family: mv boli;
+}
+
+.review h1 span::after{
+    content: '';
+    width: 100%;
+    height: 2px;
+    background: #fac031;
+    position: relative;
+    bottom: 15px;
+    display: block;
+}
+.review .review_box{
+    width: 95%;
+    margin: 70px auto;
+    display: flex;
+}
+.review .review_box .review_card{
+    width: 350px;
+    height: 400px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    border-radius: 8px;
+    padding: 8px 20px;
+    margin: 0 8px;
+}
+.review .review_box .review_card .review_profile{
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: 0.3s;
+} 
+
+.review .review_box .review_card:hover .review_profile{
+    transform: translateY(-60px);
+}
+.review .review_box .review_card .review_profile img{
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 50%;
+    border: 5px solid #cccccc;
+}
+.review .review_box .review_card .review_text{
+    text-align: center;
+
+}
+.review .review_box .review_card .review_text .name{
+    color: #000;
+    transition: 0.3s;
+}
+.review .review_box .review_card:hover .review_text .name{
+    transform: translateY(-50px);
+}
+.review .review_box .review_card .review_text .review_icon{
+    color: #fac031;
+    transition: 0.3s;
+}
+.review .review_box .review_card:hover .review_text .review_icon{
+    transform: translateY(-30px);
+}
+.review .review_box .review_card .review_text .review_social i{
+    margin: 5px 1px;
+    font-size: 15px;
+    opacity: 0;
+    cursor: pointer;
+    transition: 0.3s;
+
+}
+.review .review_box .review_card:hover .review_text .review_social i{
+    opacity: 1;
+    transform: translateY(-8px);
+}
+.review .review_box .review_card .review_text p{
+   top: 0;
+   
+    
+    text-align: center;
+    line-height: 22px;
+    transition: 0.3s;
+}
+.review .review_box .review_card:hover .review_text p{
+    margin-top: 5px;
+
+}
+
+
+
+
+
+
+
+
+
+
+
+        /* Footer */
+        footer {
+            width: 100%;
+            padding: 40px 20px;
+            background: #eeeeee;
+            margin-top: 50px;
+        }
+
+        footer .footer_main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            text-align: center;
+        }
+
+        footer .footer_tag h2 {
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        footer .footer_tag p {
+            margin: 8px 0;
+            color: #333;
+        }
+
+        footer .footer_tag i {
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        footer .footer_tag i:hover {
+            color: #fac031;
+        }
+
+
+         @media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 15px;
+        position: static;
+        box-shadow: none;
+        background: none;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .main {
+        flex-direction: column;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .text-content {
+        max-width: 100%;
+        margin-bottom: 40px;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      nav ul {
+        display: none;
+      }
+
+      .footer_main {
+        grid-template-columns: 1fr;
+      }
+
+      .main_img img {
+        width: 80%;
+      }
+    }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <nav>
+            <div class="logo" id="Home">
+                <img src="loggo1 (3).png">
+            </div>
+
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="review.html">Review</a></li>
+                <li><a href="order.html">Order</a></li>
+            </ul>
+
+            <div class="icon">
+        <i id="searchIcon" class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <div id="searchBox">
+          <input type="text" id="searchInput" placeholder="Search...">
+          <i id="closeSearch" class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+        </nav>
+    </section>
+
+    <div class="review" id="Review">
+        <h1>Customer<span>Review</span></h1>
+
+        <div class="review_box">
+            <div class="review_card">
+                <div class="review_profile">
+                    <img src="FB_IMG_17594390137676822.jpg">
+                </div>
+                <div class="review_text">
+                    <h2 class="name">Denors</h2>
+                    <div class="review_icon">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="review_social">
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                    </div>
+                    <p>
+                        “Fast delivery, warm meals, and friendly staff — everything was perfect from start to finish!”
+                    </p>
+                </div>
+            </div>
+
+            <div class="review_card">
+                <div class="review_profile">
+                    <img src="IMG_20251003_050913.jpg">
+                </div>
+                <div class="review_text">
+                    <h2 class="name">Joelyn</h2>
+                    <div class="review_icon">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="review_social">
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                    </div>
+                    <p>
+“The food was absolutely delicious and arrived right on time! I’ll definitely order again.”
+                    </p>
+                </div>
+            </div>
+
+            <div class="review_card">
+                <div class="review_profile">
+                    <img src="FB_IMG_17594390762999155.jpg">
+                </div>
+                <div class="review_text">
+                    <h2 class="name">Jessa</h2>
+                    <div class="review_icon">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="review_social">
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                    </div>
+                    <p>
+                        “Loved the freshness of every dish. You can really taste the quality ingredients.”
+                    </p>
+                </div>
+            </div>
+
+            <div class="review_card">
+                <div class="review_profile">
+                    <img src="FB_IMG_17594391723671790.jpg">
+                </div>
+                <div class="review_text">
+                    <h2 class="name">Jheram</h2>
+                    <div class="review_icon">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star-half-stroke"></i>
+                    </div>
+                    <div class="review_social">
+                        <i class="fa-brands fa-facebook"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-twitter"></i>
+                        <i class="fa-brands fa-linkedin"></i>
+                    </div>
+                    <p>
+                        “Great service and amazing food! The burger was one of the best I’ve ever had.”
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer_main">
+            <div class="footer_tag">
+                <h2>Location</h2>
+                <p>Philippines</p>
+                <p>USA</p>
+                <p>Japan</p>
+                <p>Italy</p>
+                <p>UK</p>
+            </div>
+            <div class="footer_tag">
+                <h2>Quick Link</h2>
+                <p>Home</p>
+                <p>About</p>
+                <p>Menu</p>
+                <p>Gallery</p>
+                <p>Order</p>
+            </div>
+            <div class="footer_tag">
+                <h2>Contact</h2>
+                <p>+94 12 3456 789</p>
+                <p>+94 23 768464</p>
+                <p>Harold@gmail.com</p>
+                <p>Foodshop@gmail.com</p>
+            </div>
+            <div class="footer_tag">
+                <h2>Our Service</h2>
+                <p>Fast Delivery</p>
+                <p>Easy Payment</p>
+                <p>24 x 7 Service</p>
+            </div>
+            <div class="footer_tag">
+                <h2>Followers</h2>
+                <i class="fa-brands fa-facebook"></i>
+                <i class="fa-brands fa-instagram"></i>
+                <i class="fa-brands fa-twitter"></i>
+                <i class="fa-brands fa-linkedin"></i>
+            </div>
+        </div>
+    </footer>
+
+
+    <script>
+     const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const searchInput = document.getElementById('searchInput');
+    const closeSearch = document.getElementById('closeSearch');
+
+    // Toggle search box
+    searchIcon.addEventListener('click', () => {
+      searchBox.style.display = searchBox.style.display === 'flex' ? 'none' : 'flex';
+      if (searchBox.style.display === 'flex') searchInput.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+      searchBox.style.display = 'none';
+      searchInput.value = '';
+    });
+
+    // Redirect to menu.html with search term
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query !== '') {
+          window.location.href = `menu.html?search=${encodeURIComponent(query)}`;
+        } else {
+          window.location.href = 'menu.html';
+        }
+        searchBox.style.display = 'none';
+        searchInput.value = '';
+      }
+    });
+  
+  </script>
+
+</body>
+
+</html>

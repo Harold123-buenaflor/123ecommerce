@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+   * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: lightcyan;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      padding: 10px 0;
+    }
+
+    nav .logo img {
+      width: 90px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 500;
+      font-size: 17px;
+      transition: 0.2s;
+    }
+
+    nav ul li a:hover {
+      color: #fac031;
+    }
+
+    nav .icon {
+      position: relative;
+    }
+
+    nav .icon i {
+      font-size: 18px;
+      margin: 0 8px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav .icon i:hover {
+      color: #fac031;
+    }
+
+    /* Search Box */
+    #searchBox {
+      position: absolute;
+      top: 40px;
+      right: 0;
+      background: #fff;
+      padding: 8px;
+      border-radius: 5px;
+      box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+      display: none;
+      align-items: center;
+      gap: 8px;
+    }
+
+    #searchBox input {
+      width: 200px;
+      padding: 6px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      outline: none;
+    }
+
+    #searchBox i {
+      font-size: 18px;
+      color: #000;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    #searchBox i:hover {
+      color: #fac031;
+    }
+
+
+
+
+
+/* Gallery Section */
+.gallery {
+  width: 100%;
+  padding: 130px 40px 70px; /* padding top to avoid navbar overlap */
+  background: #fff;
+}
+
+.gallery h1 {
+  font-size: 50px;
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.gallery h1 span {
+  color: #fac031;
+  font-family: mv boli;
+  margin-left: 10px;
+}
+
+.gallery_image_box {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+  gap: 25px;
+}
+
+.gallery_image {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #000;
+}
+
+.gallery_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.4s;
+}
+
+.gallery_image:hover img {
+  opacity: 0.3;
+}
+
+/* Overlay Text */
+.gallery_image .overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  padding: 20px;
+}
+
+.gallery_image:hover .overlay {
+  opacity: 1;
+}
+
+.gallery_image .overlay h3 {
+  font-size: 28px;
+  color: #fac031;
+  margin-bottom: 10px;
+}
+
+.gallery_image .overlay p {
+  font-size: 15px;
+  line-height: 1.4;
+  margin-bottom: 20px;
+}
+
+.gallery_image .overlay .gallery_btn {
+  color: #000;
+  background: #fac031;
+  padding: 8px 22px;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+.gallery_image .overlay .gallery_btn:hover {
+  background: #ffcc00;
+}
+
+/* Footer */
+footer {
+  width: 100%;
+  background: #eeeeee;
+  padding: 50px 0;
+}
+
+.footer_main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+  text-align: center;
+  padding: 0 40px;
+}
+
+.footer_tag h2 {
+  font-size: 22px;
+  color: #000;
+  margin-bottom: 15px;
+}
+
+.footer_tag p {
+  color: #333;
+  margin: 8px 0;
+}
+
+.footer_tag i {
+  margin: 0 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.footer_tag i:hover {
+  color: #fac031;
+}
+
+@media (max-width: 900px) {
+      nav {
+        flex-direction: column;
+        justify-content: center;
+        padding: 15px;
+        gap: 10px;
+      }
+
+      nav ul {
+        display: flex !important;
+        flex-direction: row;
+        gap: 15px;
+        position: static;
+        box-shadow: none;
+        background: none;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <section>
+    <nav>
+      <div class="logo" id="Home">
+        <img src="loggo1 (3).png" alt="Logo">
+      </div>
+
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="review.html">Review</a></li>
+        <li><a href="order.html">Order</a></li>
+      </ul>
+
+       <div class="icon">
+        <i id="searchIcon" class="fa-solid fa-magnifying-glass"></i>
+        <i class="fa-solid fa-heart"></i>
+        <i class="fa-solid fa-cart-shopping"></i>
+
+        <div id="searchBox">
+          <input type="text" id="searchInput" placeholder="Search...">
+          <i id="closeSearch" class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+    </nav>
+  </section>
+
+  <!-- Gallery Section -->
+  <div class="gallery" id="Gallery">
+    <h1>Our<span>Gallery</span></h1>
+    <div class="gallery_image_box">
+      <!-- Repeatable Gallery Item -->
+      <div class="gallery_image">
+        <img src="foods1.jpg" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+       <div class="gallery_image">
+        <img src="g2.jpg" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+       <div class="gallery_image">
+        <img src="g3.webp" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+
+       <div class="gallery_image">
+        <img src="g4.jpg" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+       <div class="gallery_image">
+        <img src="g5.jpg" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+       <div class="gallery_image">
+        <img src="g7.jpg" alt="Food 1">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores, modi.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+      <div class="gallery_image">
+        <img src="g10.jpg" alt="Food 2">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Molestias, ratione!</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+      <div class="gallery_image">
+        <img src="g8.webp" alt="Food 3">
+        <div class="overlay">
+          <h3>Food</h3>
+          <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Repellendus, quis optio.</p>
+          <a href="order.html" class="gallery_btn">Order Now</a>
+        </div>
+      </div>
+
+      <!-- Add more items below (copy structure) -->
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer_main">
+      <div class="footer_tag">
+        <h2>Location</h2>
+        <p>Philippines</p>
+        <p>USA</p>
+        <p>Japan</p>
+        <p>Italy</p>
+        <p>UK</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Quick Link</h2>
+        <p>Home</p>
+        <p>About</p>
+        <p>Menu</p>
+        <p>Gallery</p>
+        <p>Order</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Contact</h2>
+        <p>+94 12 3456 789</p>
+        <p>+94 23 768464</p>
+        <p>Harold@gmail.com</p>
+        <p>Foodshop@gmail.com</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Our Service</h2>
+        <p>Fast Delivery</p>
+        <p>Easy Payment</p>
+        <p>24 x 7 Service</p>
+      </div>
+
+      <div class="footer_tag">
+        <h2>Followers</h2>
+        <i class="fa-brands fa-facebook"></i>
+        <i class="fa-brands fa-instagram"></i>
+        <i class="fa-brands fa-twitter"></i>
+        <i class="fa-brands fa-linkedin"></i>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+     const searchIcon = document.getElementById('searchIcon');
+    const searchBox = document.getElementById('searchBox');
+    const searchInput = document.getElementById('searchInput');
+    const closeSearch = document.getElementById('closeSearch');
+
+    // Toggle search box
+    searchIcon.addEventListener('click', () => {
+      searchBox.style.display = searchBox.style.display === 'flex' ? 'none' : 'flex';
+      if (searchBox.style.display === 'flex') searchInput.focus();
+    });
+
+    closeSearch.addEventListener('click', () => {
+      searchBox.style.display = 'none';
+      searchInput.value = '';
+    });
+
+    // Redirect to menu.html with search term
+    searchInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        const query = searchInput.value.trim();
+        if (query !== '') {
+          window.location.href = `menu.html?search=${encodeURIComponent(query)}`;
+        } else {
+          window.location.href = 'menu.html';
+        }
+        searchBox.style.display = 'none';
+        searchInput.value = '';
+      }
+    });
+  
+  </script>
+</body>
+</html>
